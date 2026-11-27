@@ -29,7 +29,7 @@ infobox:
   # == Dados do Wired ==
   type: Extra
   # requires_bot: false # valor padrão
-  requires_furni: true
+  # requires_furni: false # valor padrão
   # requires_antena: false # valor padrão
   # requires_contract: false # valor padrão
   # requires_chest: false # valor padrão
@@ -66,7 +66,7 @@ O texto desta seção informa que o Extra foi desenhado para mobis de projéteis
 
 ### Direção do projétil
 
-**Girar O Projétil Na Direção Do Movimento** vem marcado. Com essa opção, a rotação do mobi acompanha a direção em que ele se move. Se você a desmarcar, as opções abaixo ficam indisponíveis e o valor de `@rotation` do projétil não é alterado pelo Extra; ele mantém a rotação que já tinha no quarto.
+**Girar o projétil na direção do movimento** vem marcado. Com essa opção, a rotação do mobi acompanha a direção em que ele se move. Se você a desmarcar, as opções abaixo ficam indisponíveis e o valor de `@rotation` do projétil não é alterado pelo Extra; ele mantém a rotação que já tinha no quarto.
 
 Em **Sistema**, escolha uma das quatro formas de representar as direções. A janela mostra um desenho correspondente à opção selecionada:
 
@@ -77,15 +77,17 @@ Em **Sistema**, escolha uma das quatro formas de representar as direções. A ja
 | **4 direções, opção 1** | ![Diagrama das quatro direções da opção 1.](@assets/wf_xtra_rotate_to_dir/03-quatro-direcoes-opcao-1.png) |
 | **4 direções, opção 2** | ![Diagrama das quatro direções da opção 2.](@assets/wf_xtra_rotate_to_dir/04-quatro-direcoes-opcao-2.png) |
 
-**Alterar cosmeticamente a direção do atirador** também vem marcado. Ele faz o usuário definido em **O atirador** apontar na direção da rotação do projétil, alterando `@direction`. Se você não quiser que o atirador acompanhe o disparo, desmarque essa opção.
+**Alterar cosmeticamente a direção do atirador** também vem marcado. Ele faz o usuário definido em **[O atirador](#o-atirador)** apontar na direção da rotação do projétil, alterando `@direction`. Se você não quiser que o atirador acompanhe o disparo, desmarque essa opção.
 
 Dentro dela, **Aplicar um salto curto ao jogador ao disparar de lado** vem marcado por padrão. Quando o atirador está voltado para uma direção diferente da rotação do projétil, essa opção mostra uma pequena animação de salto.
 
 ### Trajetória da animação
 
+![Seção Trajetória da animação com Curvado selecionado, intensidade 50 e as três opções de distância do projétil.](@assets/wf_xtra_rotate_to_dir/09-trajetoria-da-animacao.png)
+
 #### Tipo de trajetória
 
-- **Reto:** o projétil percorre uma linha reta. Essa trajetória pode ser alterada se a pilha também contiver o [Extra: Movimento Curva](/referencia/extras/wf_xtra_mov_curve/). Esta opção não vem selecionada por padrão.
+- **Reto:** o projétil percorre uma linha reta. Essa trajetória será sobrescrita se a pilha contiver o [Extra: Movimento Curva](/referencia/extras/wf_xtra_mov_curve/). Esta opção não vem selecionada por padrão.
 - **Curvado:** cria uma trajetória curva. O campo numérico exibido abaixo aparece na janela com o nome **Reto**; seu valor ajusta a intensidade da curva e aceita números de **-1000 a 1000**. Valores menores deixam a trajetória mais próxima de uma linha reta.
 
 #### Distância da animação
@@ -105,6 +107,8 @@ Este campo fica disponível quando você seleciona **Ultrapassar em X blocos** o
 ### Tempo de animação
 
 **Ajustar o tempo da animação conforme a distância** vem desmarcado. Ao marcá-lo, você pode configurar o tempo por bloco e quais diferenças de posição entram no cálculo da distância.
+
+![Seção Tempo de animação com o ajuste pela distância desmarcado e os campos de tempo por bloco, diferenças e aumento de velocidade desativados.](@assets/wf_xtra_rotate_to_dir/10-tempo-de-animacao.png)
 
 #### Tempo por bloco movido (ms)
 
@@ -126,9 +130,13 @@ Esta opção contém o campo **Aumento de velocidade (ms)**, que aceita valores 
 
 Use as setas para indicar um deslocamento de **0 a 7** na rotação do projétil. O número exibido no título muda junto com o valor escolhido: a seta da direita aumenta o número e a da esquerda o diminui. Esse valor é somado à rotação `@rotation` do projétil; em **0**, não há deslocamento adicional.
 
+![Seção Deslocar a rotação em 0 com setas e controle para ajustar o deslocamento da rotação.](@assets/wf_xtra_rotate_to_dir/11-deslocar-a-rotacao-em.png)
+
 ### Variáveis internas do projétil
 
 Nesta seção, marque as informações do percurso que deseja disponibilizar como variáveis do mobi indicado em **O projétil**. Os nomes aparecem em campos que permitem copiar o texto, mas não editá-lo. Ao marcar uma opção e executar a pilha, o nome da variável recebe o prefixo `@projectile.`.
+
+![Seção Variáveis internas do projétil com sete opções desmarcadas, campos para copiar os nomes e avisos sobre variáveis interceptáveis.](@assets/wf_xtra_rotate_to_dir/12-variaveis-internas-do-projetil.png)
 
 | Opção | Nome exibido | Observação |
 | :--- | :--- | :--- |
@@ -156,6 +164,8 @@ Esta escolha determina quais mobis receberão as configurações do Extra:
 - **Usar mobis do seletor:** usa os mobis encontrados por um [Seletor de mobis](/referencia/seletores/visao-geral/) da pilha.
 - **Usar mobis do sinal:** usa os mobis incluídos em um sinal enviado por [Mandar Sinal](/referencia/efeitos/wf_act_send_signal/) e recebido por [Recebe Sinal](/referencia/ativadores/wf_trg_recv_signal/).
 
+![Animação das fontes de mobis disponíveis em O projétil, alternadas pelas setas da configuração.](@assets/wf_xtra_rotate_to_dir/13-o-projetil.gif)
+
 #### O atirador
 
 Esta escolha determina qual usuário pode ter a direção alterada por **Alterar cosmeticamente a direção do atirador**:
@@ -163,5 +173,7 @@ Esta escolha determina qual usuário pode ter a direção alterada por **Alterar
 - **Use o usuário acionador:** usa o usuário que ativou a pilha.
 - **Usar usuários do seletor:** usa os usuários encontrados por um [Seletor de usuários](/referencia/seletores/visao-geral/) da pilha.
 - **Usar usuários do sinal:** usa os usuários incluídos em um sinal enviado por **Mandar Sinal** e recebido por **Recebe Sinal**.
+
+![Animação das fontes de usuários disponíveis em O atirador, alternadas pelas setas da configuração.](@assets/wf_xtra_rotate_to_dir/14-o-atirador.gif)
 
 **O atirador** fica desativado quando **Alterar cosmeticamente a direção do atirador** está desmarcado. Para conhecer essas fontes em outros Wireds, consulte [Fonte de Usuário ou Mobi](/referencia/configurando-wireds/#fonte-de-usuário-ou-mobi).
