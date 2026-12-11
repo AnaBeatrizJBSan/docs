@@ -1,6 +1,6 @@
 ---
 title: Baú de Mobis
-description: Este baú armazena mobis e possui integração com Wireds.
+description: Conheça o Baú de Mobis recebido como unidade adicional no pacote de baús e suas configurações de armazenamento.
 sidebar:
   label: Baú de Mobis
   badge:
@@ -16,7 +16,7 @@ infobox:
   revision: 74772
   classname: wf_storage_furni2
   name: Baú de Mobis
-  description: Este baú armazena mobis e possui integração com Wireds.
+  description: Armazena mobis e pode receber uma melhoria para participar de transações Wired.
   # product_name: # caso o nome na loja seja diferente do nome do Mobi
   # image_direction: 0 # valor padrão
   image_not_animated: true
@@ -41,5 +41,49 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import { Aside } from '@astrojs/starlight/components';
 
 <Infobox />
+
+Esta unidade adicional do **Baú de Mobis** guarda mobis negociáveis do seu inventário e pode receber uma melhoria para participar de transações Wired. Suas opções de configuração funcionam como as do [Baú de Mobis 1](/referencia/outros/baus/wf_storage_furni1/). A diferença entre os dois modelos é a forma de obtenção.
+
+## Como obter
+
+Ele **não é vendido separadamente**. Ele vem como unidade adicional na compra de um pacote de baús por **250 créditos**. Além dele, o pacote contém **cinco unidades** do Baú de Mobis 1, modelo que também pode ser comprado individualmente por **50 créditos**.
+
+O valor de 250 créditos corresponde ao **pacote inteiro**, não a esta unidade adicional.
+
+## Como esse mobi funciona?
+
+Clique duas vezes no baú para abrir a janela **Baú de Mobis**. Você pode guardar mobis negociáveis, retirar os itens armazenados, definir uma capacidade, controlar a tranca e consultar os registros de transação. O baú é colocado no quarto **trancado por padrão**.
+
+Os ícones no topo abrem duas janelas de configuração:
+
+| Ícone | O que você configura |
+| :--- | :--- |
+| **Sino** | Avisos de baú cheio, doações e, após a melhoria para Baú Wired, retiradas, baú vazio e transações Wired. Você também escolhe se quer recebê-los sempre ou apenas quando estiver fora do quarto. |
+| **Engrenagem** | Quem pode abrir ou doar ao baú, o nome e a descrição exibidos na janela, a aparência do baú e a melhoria para transações Wired. |
+
+O **Nome do baú** aceita até 30 caracteres e a **Descrição do baú**, até 152. Na aparência, você pode mantê-lo aberto ou fechado, abri-lo quando alguém olhar seu conteúdo ou usar **Controle com Wired**. Também pode escolher quais itens aparecem sobre o baú aberto e uma quantidade de pré-visualização de **1 a 4**. Veja [todas as opções de aparência e de notificação](/referencia/outros/baus/wf_storage_furni1/#como-esse-mobi-funciona/) na página do outro modelo.
+
+### Transações Wired
+
+Para usar os mobis guardados em transações Wired, abra a **engrenagem** e, na seção **Transações Wired**, clique em **Faça upgrade para um Baú Wired**. A melhoria é **gratuita**; confirme em **Comprar**. A janela avisa que usuários com direito de modificar Wired podem depositar e retirar recursos de Baús Wired.
+
+![Janela de melhoria gratuita para Baú Wired com aviso sobre as permissões de depósito e retirada.](@assets/wf_storage_furni/01-aviso-faca-um-upgrade-para-bau-wired.png)
+
+<Aside type="caution" title="Tranque o baú quando necessário">
+Enquanto o baú estiver trancado, Wireds de transação não podem interagir com ele. O dono do quarto ou o dono do baú pode trancá-lo, mas somente o dono do baú pode destrancá-lo.
+</Aside>
+
+## Depósitos, retiradas e capacidade
+
+Clique em **Iniciar depósito** para escolher um mobi negociável do inventário, oferecê-lo e confirmar a troca. Para retirar um item, selecione-o, informe a quantidade e clique em **Retirar**; **Retirar tudo** esvazia o baú. O botão **Doar** permite que outras pessoas depositem mobis negociáveis quando você habilita essa permissão nas configurações.
+
+A capacidade máxima começa em **1.000 mobis**. Você pode definir **Capacidade do baú** entre 0 e esse máximo. Se uma transação Wired ultrapassar o limite, os mobis excedentes vão para o inventário do dono do baú. Com capacidade **0**, todos os mobis recebidos por transações Wired vão diretamente para esse inventário.
+
+O botão **+** abre a compra de capacidade extra. Cada unidade acrescenta **1.000** à capacidade máxima e custa **10 créditos e 10 diamantes**; a janela permite selecionar de **1 a 9** unidades. Este custo é separado tanto do preço do pacote quanto da melhoria gratuita para transações Wired. A [página do `wf_storage_furni1`](/referencia/outros/baus/wf_storage_furni1/#tranca-e-capacidade) mostra a janela e explica as opções de tranca automática.
+
+## Registros de transação
+
+Em **Visualizar registros**, você consulta as movimentações deste baú. A janela mostra o **ID do baú**, o tipo, a data, o usuário, a quantidade retirada ou depositada e um link para os detalhes de cada transação. Use **Atualizar** para buscar novas movimentações e os botões de paginação para ver as demais. Consulte a [explicação sobre os registros do Baú de Mobis](/referencia/outros/baus/wf_storage_furni1/#registros-de-transação/) para entender os campos da lista.

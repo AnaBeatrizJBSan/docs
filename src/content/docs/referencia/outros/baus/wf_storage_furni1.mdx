@@ -1,6 +1,6 @@
 ---
 title: Baú de Mobis
-description: Este baú armazena mobis e possui integração com Wireds.
+description: Armazene mobis neste baú e faça a melhoria necessária para usá-lo em transações Wired.
 sidebar:
   label: Baú de Mobis
   badge:
@@ -16,7 +16,7 @@ infobox:
   revision: 74772
   classname: wf_storage_furni1
   name: Baú de Mobis
-  description: Este baú armazena mobis e possui integração com Wireds.
+  description: Armazena mobis e pode receber uma melhoria para participar de transações Wired.
   # product_name: # caso o nome na loja seja diferente do nome do Mobi
   # image_direction: 0 # valor padrão
   image_not_animated: true
@@ -41,5 +41,94 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import { Aside, Steps } from '@astrojs/starlight/components';
 
 <Infobox />
+
+O **Baú de Mobis** guarda mobis negociáveis do seu inventário. Você pode usá-lo apenas para armazenar itens ou fazer uma melhoria gratuita para que ele participe de transações Wired. Um baú recém-colocado no quarto começa trancado; se quiser usá-lo em um sistema, será preciso destrancá-lo.
+
+## Como obter
+
+Este modelo custa **50 créditos** na loja. Ele também faz parte de um pacote de baús vendido por **250 créditos**: o pacote inclui cinco unidades deste modelo e uma unidade adicional do [Baú de Mobis 2](/referencia/outros/baus/wf_storage_furni2/).
+
+## Como esse mobi funciona?
+
+Clique duas vezes no baú para abrir a janela **Baú de Mobis**. Nela, você vê os itens guardados, configura a tranca e a capacidade, deposita ou retira mobis e consulta os registros de transação. Os ícones de sino e engrenagem, no topo, abrem duas janelas diferentes chamadas **Configurações Baú de Mobis**.
+
+### Configurações de notificação
+
+Clique no **sino** para escolher quais avisos deseja receber. As notificações podem aparecer quando o baú ficar cheio ou alguém fizer uma doação. A janela também oferece avisos para retirada, baú vazio e qualquer transação Wired; estes três se aplicam aos **Baús Wired**.
+
+Em **Notifique-me quando**, escolha **Sempre** ou **Apenas quando eu não estiver no quarto**. Você pode clicar em uma notificação para visitar o quarto do baú. Se estiver desconectado, até cinco notificações poderão chegar quando entrar novamente no Habbo. Dê um nome ao baú para reconhecê-lo mais facilmente nesses avisos. Clique em **Pronto** para salvar ou em **Cancelar** para descartar as alterações.
+
+### Acesso, nome e descrição
+
+Clique na **engrenagem** para abrir as demais configurações. Em **Configurações de Acesso Extra**, há duas opções independentes:
+
+| Opção | O que acontece ao marcar |
+| :--- | :--- |
+| **Qualquer um pode abrir o baú** | Outros jogadores podem ver o conteúdo ao clicar duas vezes no baú. Sem essa permissão, eles recebem um aviso de que o conteúdo é privado. |
+| **Qualquer um pode doar para o baú** | Outros jogadores podem usar **Doar** para oferecer um mobi negociável do inventário. Sem essa permissão, o botão fica desabilitado para eles. |
+
+Em **Informações do Baú**, você pode escrever um **Nome do baú** com até 30 caracteres e uma **Descrição do baú** com até 152 caracteres. O nome aparece no topo da janela do baú e a descrição, logo abaixo. Se deixar os campos vazios, o nome exibido será **Baú de Mobis** e o Habbo fornecerá uma descrição.
+
+### Aparência do baú
+
+Em **Configurações de Aparência**, a opção **Estado do baú** determina quando ele aparece aberto:
+
+| Estado | Comportamento |
+| :--- | :--- |
+| **Aberto quando alguém observar por dentro** | Abre quando alguém está olhando o conteúdo do baú. |
+| **Sempre aberto** | Permanece aberto. |
+| **Sempre fechado** | Permanece fechado. |
+| **Controle com Wired** | Permite controlar a aparência com Wireds, como **Mudar Estado do Mobi** ou **Mudar Valor Variável**. |
+
+Em **Pré-visualizar itens quando aberto**, escolha **Nenhuma**, **Itens aleatórios**, **Itens mais recentes** ou **Itens mais antigos**. As três opções de itens também possuem uma versão com `(*)`, que **prefere mostrar tipos diferentes de mobis**. Isso não garante que nunca apareçam itens repetidos. Em **Quantidade de itens de pré-visualização**, escolha de **1 a 4** para definir quantos mobis podem aparecer sobre o baú aberto.
+
+### Transações Wired
+
+O baú precisa de uma melhoria antes de participar de transações Wired. Na seção **Transações Wired**, clique em **Faça upgrade para um Baú Wired**.
+
+![Seção Transações Wired com o botão Faça upgrade para um Baú Wired.](@assets/wf_storage_furni/02-secao-transacoes-wired.png)
+
+A janela **Upgrade de Baú** informa que usuários com direito de modificar Wired podem depositar e retirar recursos de Baús Wired. O preço mostrado é **Totalmente gratuito!**. Clique em **Comprar** para habilitar as transações.
+
+![Janela de melhoria gratuita para Baú Wired com aviso sobre usuários que podem depositar e retirar recursos.](@assets/wf_storage_furni/01-aviso-faca-um-upgrade-para-bau-wired.png)
+
+<Aside type="caution" title="Confira as permissões Wired do quarto">
+Depois da melhoria, quem tem direito de modificar Wired pode movimentar os recursos do baú quando ele estiver destrancado. Use a tranca para impedir transações quando necessário.
+</Aside>
+
+## Depositar e retirar mobis
+
+Quando o baú está vazio, a janela mostra **Não há nada no baú** e o botão **Retirar** fica desabilitado. Para guardar um mobi negociável:
+
+<Steps>
+
+1. Clique em **Iniciar depósito** para abrir seu inventário.
+2. Escolha o mobi, clique em **Oferecer** e depois em **Aceitar Troca**.
+3. Quando o botão mudar para **Confirmar**, clique nele para concluir o depósito.
+
+</Steps>
+
+O mobi depositado passa a aparecer na janela do baú. Para retirá-lo, selecione o item, indique a quantidade no campo numérico e clique em **Retirar**. Se quiser esvaziar o baú, use **Retirar tudo**.
+
+## Tranca e capacidade
+
+No rodapé da janela, **Trancar este baú** permite trancar ou destrancar o baú. Enquanto ele estiver trancado, Wireds de transação não podem interagir com ele, e usuários com direito de modificar Wired não podem depositar ou retirar itens, exceto o dono do baú. Tanto o dono do quarto quanto o dono do baú podem trancá-lo; **somente o dono do baú pode destrancá-lo**.
+
+Você também pode marcar **Trancar o baú automaticamente quando o dono do baú sair do quarto**. Ao voltar, será necessário destrancá-lo manualmente. A aba [Baús das Ferramentas do Criador](/referencia/ferramentas-do-criador/baus/) permite trancar ou destrancar vários baús do quarto.
+
+O baú começa com **capacidade máxima de 1.000 mobis**. No campo **Capacidade do baú**, você pode definir um limite de **0** até a capacidade máxima atual. Se uma transação Wired tentar ultrapassar esse limite, os mobis excedentes são enviados ao inventário do dono do baú. Definir a capacidade como **0** faz com que todos os mobis recebidos por transações Wired sigam diretamente para o inventário.
+
+Para ampliar a capacidade máxima, clique no botão **+** ao lado dela. Na janela **Upgrade de Baú**, a lista **Quantidade** vai de **1 a 9**: cada unidade acrescenta **1.000** à capacidade máxima e custa **10 créditos e 10 diamantes**. Por exemplo, com capacidade máxima atual de 1.000, selecionar **2** mostra uma nova capacidade máxima de **3.000**, por **20 créditos e 20 diamantes**. Esta compra é separada da melhoria gratuita para transações Wired.
+
+![Animação da janela Upgrade de Baú mostrando como a quantidade altera a capacidade máxima e o preço.](@assets/wf_storage_furni/03-quantidades-de-upgrade-do-bau.gif)
+
+## Registros de transação
+
+Clique em **Visualizar registros** no rodapé do baú para abrir a janela **Registros de transações**. O topo mostra **Tipo de lista: Baú** e o **ID do baú**. A tabela indica o tipo da movimentação, sua data e hora, o usuário relacionado, quantos mobis foram retirados ou depositados, a quantidade de baús envolvidos e um link **Ver** para os detalhes. O tipo `MANUAL`, por exemplo, identifica depósitos e retiradas feitos diretamente na janela do baú.
+
+Use **Atualizar** para buscar os registros mais recentes e os botões de paginação para consultar os demais. Para entender os outros tipos de transação e a janela de detalhes, consulte [Registros de transação do quarto](/referencia/ferramentas-do-criador/baus/#registros-de-transação-do-quarto).
+
+![Janela Registros de transações do baú com ID, movimentações manuais, botão Atualizar e controles de paginação.](@assets/wf_storage_furni/07-janela-registros-de-transacoes.png)
