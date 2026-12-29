@@ -3,9 +3,6 @@ title: "WIRED EXTRA: Movimento Curva"
 description: Este extra adiciona uma curva ao trajeto de movimentos executados por uma pilha Wired.
 sidebar:
   label: Movimento Curva
-  badge:
-    text: NOVO
-    variant: note
 infobox:
   # == Infobox ==
   # hide: false # valor padrão
@@ -41,6 +38,7 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro";
+import WiredWindow from "@components/WiredWindow.astro";
 import AccessibleVideo from "@components/AccessibleVideo.astro";
 import PseudoWiredCodeBlock from "@components/PseudoWiredCodeBlock.astro";
 import { Steps, Tabs, TabItem } from "@astrojs/starlight/components";
@@ -68,7 +66,7 @@ O **Extra: Movimento Curva** modifica o caminho percorrido durante um movimento 
 
 Coloque o Extra na mesma pilha do efeito que movimenta o mobi. O Extra não inicia um movimento por conta própria: o efeito continua definindo **o que se move e para onde**, enquanto **Movimento Curva** muda o trajeto percorrido. O espaço disponível para a curva também depende da distância do movimento. Nos exemplos abaixo, isso acontece tanto com uma esfera que se desloca sozinha quanto com um piso que leva um usuário.
 
-![Janela do Extra Movimento Curva com o campo Movimento curvado preenchido com 160.](@assets/wf_xtra_mov_curve/01-janela-do-wired.png)
+<WiredWindow label="Janela do Extra Movimento Curva com o campo Movimento curvado preenchido com 160." />
 
 ### Movimento curvado
 
@@ -143,7 +141,7 @@ COMO
 
 ENTÃO
   - Mudar Direção Mobi: Esfera Pequena (azul)
-    Direção de inicio: Leste
+    Direção de Início: Leste
     Voltar para trás
 `} />
   </TabItem>
@@ -232,7 +230,7 @@ COMO
 
 ENTÃO
   - Mudar Direção Mobi: Piso Andar Mágico
-    Direção de inicio: Leste
+    Direção de Início: Leste
     Voltar para trás
 `} />
   </TabItem>
@@ -275,7 +273,7 @@ COMO
 
 ENTÃO
   - Mudar Direção Mobi: Piso Andar Mágico
-    Direção de inicio: Leste
+    Direção de Início: Leste
     Voltar para trás
 `} />
   </TabItem>

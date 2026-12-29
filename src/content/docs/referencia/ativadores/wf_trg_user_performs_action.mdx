@@ -47,6 +47,7 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import WiredWindow from "@components/WiredWindow.astro"
 import { Aside } from '@astrojs/starlight/components';
 
 O **Ativador: Habbo faz ação** é ativado sempre que um usuário do quarto faz a ação selecionada nas configurações desse wired.
@@ -66,7 +67,8 @@ Bots podem ativar esse wired caso façam a ação selecionada, pois são conside
 </Aside>
 
 ## Configurações
-Escolha uma das seguintes ações abaixo para acionar esse wired:
+
+Escolha uma das seguintes ações abaixo para acionar esse wired. Por padrão, a ação selecionada é **Acenar**.
 - Acenar
 - Mandar um beijo
 - Rir
@@ -80,3 +82,4 @@ Escolha uma das seguintes ações abaixo para acionar esse wired:
 - Dançar
 - 67 (temporary)
 
+<WiredWindow label="Janela de configuração do Ativador Habbo faz ação, com a lista Ação na opção Acenar." />

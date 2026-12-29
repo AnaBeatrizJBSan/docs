@@ -1,0 +1,85 @@
+---
+import "@fontsource/ubuntu/latin-400.css";
+import "@fontsource/ubuntu/latin-500.css";
+import "@fontsource/ubuntu/latin-700.css";
+import "./wired-window/wired-themes.css";
+import "./wired-window/wired-window.css";
+import "./wired-window/hotel-window.css";
+
+import { buildWindow } from "@utils/wiredWindowConfig";
+import { defaultWiredTheme, WIRED_THEME_KEY } from "../data/wiredThemes";
+import ContractWindow from "./wired-window/ContractWindow.astro";
+import Footer from "./wired-window/Footer.astro";
+import Header from "./wired-window/Header.astro";
+import Section from "./wired-window/Section.astro";
+import VariablePicker from "./wired-window/VariablePicker.astro";
+
+interface Props {
+	/** Classname do Wired. Sem ele, usa o Wired da página atual. */
+	classname?: string;
+	/** Nome do Wired. Sem ele, usa o nome da ficha da página atual. */
+	name?: string;
+	/** Mostra a versão negativa da Condição, que também está na ficha da página. */
+	negative?: boolean;
+	/** Descrição da janela para leitores de tela. */
+	label?: string;
+}
+
+// Fora de uma página do Starlight, como no llms-full.txt, `starlightRoute` não
+// existe. Nesse caso sai só a descrição, no papel do texto alternativo da imagem.
+type Wired = { classname?: string; name?: string; product_name?: string };
+let infobox: (Wired & { negative_version?: Wired }) | undefined;
+let insidePage = true;
+try {
+	infobox = Astro.locals.starlightRoute.entry.data.infobox;
+} catch {
+	insidePage = false;
+}
+
+const shown = Astro.props.negative ? infobox?.negative_version : infobox;
+// A janela mostra o nome da loja, quando ele é diferente.
+const { classname = shown?.classname ?? "", name = shown?.product_name ?? shown?.name ?? "" } = Astro.props;
+// Algumas fichas trazem o tipo junto do nome, como "WIRED EFEITO: Abrir Interface".
+const shortName = name.replace(/^[^:]+?(:| - )\s*/, "");
+const { label = `Janela interativa do Wired ${shortName}` } = Astro.props;
+const wired = insidePage ? buildWindow(classname) : undefined;
+
+// Roda no navegador, porque o tema inicial depende da data de quem abre a página.
+const themeScript = `{
+	let theme;
+	try { theme = localStorage.getItem("${WIRED_THEME_KEY}"); } catch {}
+	document.documentElement.dataset.wiredTheme = theme ?? (${defaultWiredTheme})();
+}`;
+---
+
+{!wired && <p>{label}</p>}
+{/* Aplica o tema salvo antes de a janela aparecer, para ela não trocar de cor na tela. */}
+{wired && (
+	<script is:inline set:html={themeScript} />
+)}
+{wired && (
+	<wired-window
+		class:list={["wired-window not-content", { "wired-window--hotel": wired.hotel }]}
+		role="group"
+		aria-label={label}
+		style={wired.width && !wired.hotel && `width: ${wired.width}px`}
+		data-wired-theme={wired.hotel && "light"}
+		data-pagefind-ignore
+	>
+		{wired.hotel ? (
+			<ContractWindow title={wired.kind} width={wired.width} sections={wired.sections} element={wired.element!} />
+		) : (
+			<>
+				<Header kind={wired.kind} name={shortName} hideName={wired.hideName} link={wired.link} targets={wired.targets} />
+				{wired.sections.map((section) => <Section section={section} />)}
+				<Footer />
+			</>
+		)}
+		{wired.config.variables && <VariablePicker />}
+		<script type="application/json" data-config is:inline set:html={JSON.stringify(wired.config).replaceAll("<", "\\u003c")} />
+	</wired-window>
+)}
+
+<script>
+	import "@utils/wiredWindow";
+</script>

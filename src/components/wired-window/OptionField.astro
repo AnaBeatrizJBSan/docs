@@ -1,0 +1,59 @@
+---
+// Campo dentro de uma opção. O script só libera o campo com a opção marcada.
+import { t } from "@utils/wiredTexts";
+import type { OptionField } from "../../data/wiredWindows";
+import CheckOption from "./CheckOption.astro";
+import NumberInput from "./NumberInput.astro";
+import SelectField from "./SelectField.astro";
+
+interface Props {
+	field: OptionField;
+	/** Texto da opção, que serve de nome para o campo. */
+	label: string;
+	/** A opção vem marcada. */
+	active: boolean;
+}
+
+const { field, label, active } = Astro.props;
+---
+
+<fieldset class:list={["ww-option-field", { "ww-option-field--stacked": field.kind === "numbers" && field.stacked }]} data-option-field data-clears={field.kind === "checks" && field.clears ? "" : undefined} disabled={!active}>
+	{field.kind === "select" && <SelectField {...field} label={label} />}
+	{field.kind === "text" && (
+		<label class="ww-option-text">
+			{field.title && <span>{t(field.title)}</span>}
+			<input
+				type="text"
+				class="ww-field ww-text"
+				data-text
+				maxlength={field.maxLength}
+				autocomplete="off"
+				spellcheck="false"
+				title={field.tooltip && t(field.tooltip)}
+				aria-label={field.title ? undefined : label}
+				style={field.width && `width: ${field.width}px`}
+			/>
+		</label>
+	)}
+	{field.kind === "copy" && <input type="text" class="ww-field ww-text" value={field.text} readonly aria-label={label} />}
+	{field.kind === "area" && (
+		<textarea
+			class="ww-field ww-text"
+			data-text
+			data-allowed={field.allowed}
+			maxlength={field.maxLength}
+			autocomplete="off"
+			spellcheck="false"
+			placeholder={t(field.placeholder)}
+			aria-label={label}
+			style={`height: ${field.height}px`}
+		></textarea>
+	)}
+	{field.kind === "numbers" && field.fields.map(({ key, initial, width = field.width }, index) => (
+		<>
+			{index > 0 && !field.stacked && <span>-</span>}
+			<NumberInput text={key && t(key)} label={key ? undefined : label} initial={initial} width={width} />
+		</>
+	))}
+	{field.kind === "checks" && field.options.map((option) => <CheckOption option={option} checked={field.checked} />)}
+</fieldset>

@@ -1,0 +1,21 @@
+---
+import { t } from "@utils/wiredTexts";
+import type { SectionOf } from "../../data/wiredWindows";
+import NumberSection from "./NumberSection.astro";
+
+type Props = SectionOf<"amount">;
+
+const { title, min, max, initial, step = 1 } = Astro.props;
+---
+
+<NumberSection
+	name="amount"
+	title={t(title)}
+	min={Math.round(min / step)}
+	max={Math.round(max / step)}
+	initial={Math.round(initial / step)}
+	value={initial}
+	inputmode={step < 1 ? "decimal" : "numeric"}
+	decrease="Diminuir o valor"
+	increase="Aumentar o valor"
+/>

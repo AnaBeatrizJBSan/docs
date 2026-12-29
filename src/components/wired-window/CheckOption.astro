@@ -1,0 +1,36 @@
+---
+import { t } from "@utils/wiredTexts";
+import type { CheckOption } from "../../data/wiredWindows";
+import CheckBox from "./CheckBox.astro";
+import NumberInput from "./NumberInput.astro";
+import OptionField from "./OptionField.astro";
+
+interface Props {
+	option: CheckOption;
+	id?: string;
+	/** Caixa logo abaixo de outro campo, na mesma seção. */
+	inline?: boolean;
+	/** Caixa que já vem marcada. */
+	checked?: boolean;
+	/** Caixa que mostra o campo da seção quando está marcada. */
+	reveals?: boolean;
+}
+
+const { option, id, inline, checked, reveals } = Astro.props;
+const { key, icon, label, number, locked, note, faintNote, field, beside }: Partial<Record<string, any>> = typeof option === "string" ? { key: option } : option;
+const box = { text: key, icon, label, id, inline, checked, disabled: locked, reveals, hasField: !!field };
+---
+
+{number ? (
+	<div class:list={["ww-check-number", { "ww-check-number--below": number.key }]} data-check-number>
+		<CheckBox text={key} id={id} checked={checked} />
+		<NumberInput text={number.key && t(number.key)} label={number.key ? undefined : t(key)} initial={number.initial} disabled={!checked} />
+	</div>
+) : beside ? (
+	<div class="ww-check-beside">
+		<CheckBox {...box} />
+		<OptionField field={field} label={t(key)} active={!!checked} />
+	</div>
+) : <CheckBox {...box} />}
+{note && <div class:list={["ww-note", { "ww-note--faint": faintNote }]}>{t(note)}</div>}
+{field && !beside && <OptionField field={field} label={t(key)} active={!!checked} />}

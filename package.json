@@ -15,23 +15,27 @@
     "check:thumbnail": "tsc -p scripts/tsconfig.thumbnail.json",
     "test:activity": "node --experimental-strip-types --test plugins/starlight-recent-changes/test/activity.test.ts",
     "test:progress": "node --experimental-strip-types --test src/utils/pageProgress.test.ts",
+    "test:badges": "node --test scripts/remove-new-badges.test.mjs",
     "check:activity": "tsc -p plugins/starlight-recent-changes/tsconfig.json",
     "test:sidebar-sort": "node --experimental-strip-types --test plugins/starlight-sidebar-label-sort/test/sort.test.ts",
     "preview": "astro preview",
     "astro": "astro",
     "to-pdf": "npx starlight-to-pdf https://docs.wiredclub.com.br/",
-    "generate": "node scripts/generate-pages.mjs"
+    "generate": "node scripts/generate-pages.mjs",
+    "update-wired-texts": "node scripts/update-wired-texts.mjs"
   },
   "devDependencies": {
     "@vite-pwa/astro": "^1.2.0",
     "typescript": "^6.0.3",
-    "workbox-window": "^7.4.1"
+    "workbox-window": "^7.4.1",
+    "yaml": "^2.9.1"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.41.5",
     "@ffmpeg/core": "^0.12.10",
     "@ffmpeg/ffmpeg": "^0.12.15",
     "@fontsource/noto-sans": "^5.2.8",
+    "@fontsource/ubuntu": "^5.3.1",
     "astro": "^7.3.8",
     "astro-contributors": "^0.9.0",
     "astro-og-canvas": "^0.13.0",
